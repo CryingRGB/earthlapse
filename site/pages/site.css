@@ -68,6 +68,8 @@ footer a, .article, .history p a { color: var(--soft); text-decoration-color: cu
 .suggestions li:last-child:not(:first-child) { margin-top: 6px; border-top: 1px solid var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
 .recent { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 6px 0 0; font-size: 15px; color: var(--soft); }
 .recent a { display: inline-block; max-width: 100%; padding: 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent button { min-height: 36px; padding: 0 6px; font: inherit; font-size: 14px; color: var(--soft); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.recent button:hover { color: var(--ink); background: var(--line); }
 .all { margin: 14px 0 0; }
 .all a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .all a::after { content: "\2192"; margin-left: -4px; color: var(--accent); transition: transform 0.2s; }

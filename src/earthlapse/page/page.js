@@ -762,7 +762,8 @@ const keptAs = (link) => new URL(`made?${link}`, HOME).href;
 async function keep(place) {
   try {
     const kept = await caches.open(KEPT);
-    await kept.put(keptAs(place.link), new Response(JSON.stringify({ place, until: Date.now() + KEPT_MS })));
+    const until = Date.now() + KEPT_MS;
+    await kept.put(keptAs(place.link), new Response(JSON.stringify({ place, until }), { headers: { until } }));
     for (const old of (await kept.keys()).slice(0, -KEPT_MOST)) await kept.delete(old);
   } catch { /* a private window may refuse, or there is no room: then it is made again */ }
 }
@@ -776,19 +777,42 @@ async function recall(link) {
   }
 }
 
-// The latest of them, by name, for who comes back from another of the website's pages.
+// The latest of them, for who comes back from another of the website's pages. Each name stands there once: a place
+// that was made again, in another size or for other months, opens as it was made last.
+const RECENT_MOST = 3;
+let listing = 0;
 async function listRecent() {
   if (!$("recent")) return;
-  let links = [];
-  try { links = (await (await caches.open(KEPT)).keys()).map(({ url }) => new URL(url).search.slice(1)).reverse().slice(0, 4); } catch { /* then there are none */ }
-  $("recent").hidden = !links.length;
-  $("recent").replaceChildren("Yours:", ...links.map((link) => {
+  const mine = ++listing, latest = new Map();
+  try {
+    const kept = await caches.open(KEPT);
+    for (const request of (await kept.keys()).reverse()) {
+      if (latest.size === RECENT_MOST) break;
+      const until = (await kept.match(request)).headers.get("until"); // not there on those from before 27 December 2026
+      if (until && until < Date.now()) { await kept.delete(request); continue; }
+      const link = new URL(request.url).search.slice(1), { title } = readLink(link) || {};
+      if (title && !latest.has(title.toLowerCase())) latest.set(title.toLowerCase(), { title, link });
+    }
+  } catch { /* then there are none */ }
+  if (mine !== listing) return; // it was asked for again in the meantime
+  $("recent").hidden = !latest.size;
+  $("recent").replaceChildren("Recent:", ...[...latest.values()].map(({ title, link }) => {
     const made = document.createElement("a");
     made.href = addressOf({ link });
-    made.textContent = (readLink(link) || {}).title;
+    made.textContent = title;
     return made;
-  }));
+  }), clearRecent);
 }
+
+const clearRecent = document.createElement("button");
+clearRecent.type = "button";
+clearRecent.textContent = "Clear";
+clearRecent.setAttribute("aria-label", "Clear the recent places");
+clearRecent.addEventListener("click", async (event) => {
+  try { await caches.delete(KEPT); } catch { /* then there was nothing to clear */ }
+  await listRecent();
+  if (!event.detail) $("place").focus(); // pressed with a key: the button is gone, and the keyboard needs a place to be
+});
 
 async function openLink(order) {
   const link = linkTo(order);
