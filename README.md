@@ -143,7 +143,7 @@ earthlapse timelapse --bbox 73.02,18.95,73.12,19.03 --months 1-4  # an exact box
 | `--size` | Side of the square area, like `8km`. Default: fits the place's outline, between 4 and 25 km, or 6 km around `--center`. |
 | `--out` | `.gif` (default, kept under 3 MB), `.webp` (full size, small) or `.mp4` (crossfades, for social media). |
 | `--width` | Width of the animation in pixels. Default: 720. |
-| `--seconds` | Seconds per year, for example `--seconds 1.5`. Defaults to 0.8 for GIF and WebP, 0.9 for MP4. The last year stays longer. |
+| `--seconds` | Seconds per year, for example `--seconds 1.5`. Defaults to 0.8 for GIF and WebP, 0.9 for MP4. The last year stays longer. New, [not in 0.1.6](#newest-version). |
 | `--frames-dir` | Also save every year as a full-size PNG. |
 | `--sheet` | Also save every year side by side in one picture (`.jpg` or `.png`). |
 | `--no-watermark` | Leave out the small "earthlapse" at the right of the bar above each picture. The data credit stays. |
@@ -152,9 +152,15 @@ earthlapse timelapse --bbox 73.02,18.95,73.12,19.03 --months 1-4  # an exact box
 | `--quiet` | Print only the path of the finished file, for use in scripts. |
 | `--no-cache` | Download everything again and keep no copy. |
 
-The first run downloads about 15 MB per year shown, only the parts of each file under your area, so a ten-year timelapse takes two or three minutes on a home connection. A desert needs about three times as much, because its colour bands are read as well. Everything is cached in `~/.cache/earthlapse`, or in the folder named by `$EARTHLAPSE_CACHE`, so trying another format or width takes seconds.
+The first run downloads about 15 MB per year shown, only the parts of each file under your area, so a ten-year timelapse takes two or three minutes on a home connection. A desert needs about three times as much, because its colour bands are read as well. Everything is cached in `~/.cache/earthlapse`, or in the folder named by `$EARTHLAPSE_CACHE`, so trying another format or width takes seconds. You can delete that folder at any time.
 
-Run `earthlapse cache` to see the folder and how much space the downloads use. `earthlapse cache --clear` removes files that match Earthlapse's cache names in its download folders and reports the space freed. It skips symbolic links and leaves the folders in place.
+Run `earthlapse cache` to see the folder and how much space the downloads use. `earthlapse cache --clear` removes only files that earthlapse put there and reports the space freed.
+
+<a id="newest-version"></a>`--seconds` and `earthlapse cache` came after 0.1.6. Until the next release, run them from the newest code:
+
+```sh
+uvx --from git+https://github.com/supremeinferno/earthlapse earthlapse cache
+```
 
 ## Water
 
