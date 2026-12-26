@@ -267,6 +267,12 @@ The globe on the website is NASA's Blue Marble (NASA Earth Observatory) under th
 - Vegetation figures (NDVI), once they pass the same checks as the water ones.
 - Landsat, for timelapses back to the 1980s.
 
+## Contributing
+
+Pull requests are welcome, first ones too. [CONTRIBUTING.md](https://github.com/supremeinferno/earthlapse/blob/main/CONTRIBUTING.md) shows how to set it up, and the [good first issues](https://github.com/supremeinferno/earthlapse/issues?q=is%3Aopen+label%3A%22good+first+issue%22) are small jobs that say where to start.
+
+If you like earthlapse, a star helps other people find it.
+
 ## License
 
 MIT for the code. The satellite data has its own terms; see above.
